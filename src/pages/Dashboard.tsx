@@ -1025,6 +1025,14 @@ function RepoRow({
             <span style={{ ...styles.metaChip, ...styles.syncingChip }}>
               syncing now...
             </span>
+          ) : repo.lastSyncFailedAt &&
+            (!repo.lastSyncedAt || new Date(repo.lastSyncFailedAt) > new Date(repo.lastSyncedAt)) ? (
+            <span
+              style={{ ...styles.metaChip, ...styles.failedChip }}
+              title={repo.lastSyncError ?? undefined}
+            >
+              ✕ sync failed {timeAgo(repo.lastSyncFailedAt)}
+            </span>
           ) : repo.lastSyncedAt ? (
             <span style={{ ...styles.metaChip, ...styles.syncedChip }}>
               ✓ synced {timeAgo(repo.lastSyncedAt)}
@@ -2268,6 +2276,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   syncedChip: { background: "rgba(240,253,244,0.95)", color: "#16a34a" },
   neverSyncedChip: { background: "rgba(255,251,235,0.95)", color: "#d97706" },
+  failedChip: { background: "rgba(254,242,242,0.95)", color: "#dc2626" },
   progressWrap: {
     height: "4px",
     background: "rgba(226,232,240,0.9)",

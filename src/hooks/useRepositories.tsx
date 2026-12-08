@@ -136,11 +136,12 @@ export function useSyncRepo(onComplete: () => void) {
         syncing.forEach((repoId) => {
           const repo = repos.find((item) => item.id === repoId);
           const startedAt = startedAtRef.current.get(repoId);
-          if (repo?.lastSyncedAt && startedAt) {
-            // A timestamp close to the start time can be from the sync just requested.
-            if (new Date(repo.lastSyncedAt).getTime() >= startedAt - 5000) {
-              stopSyncing(repoId);
-            }
+          if (!repo || !startedAt) return;
+          // A timestamp close to the start time can be from the sync just requested.
+          const finished = (at: string | null) => !!at && new Date(at).getTime() >= startedAt - 5000;
+          // Stop on success or on a recorded failure, so a failed sync doesn't spin until the timeout
+          if (finished(repo.lastSyncedAt) || finished(repo.lastSyncFailedAt)) {
+            stopSyncing(repoId);
           }
         });
       } catch {

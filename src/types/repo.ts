@@ -9,6 +9,8 @@ export interface Repo {
   defaultBranch: string;
   isPrivate: boolean;
   lastSyncedAt: string | null;
+  lastSyncFailedAt: string | null;
+  lastSyncError: string | null;
   createdAt: string;
 }
 
